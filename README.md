@@ -4,7 +4,7 @@ A Bitcoin price ticker for old phones, tablets, and spare monitors. One job: dis
 
 ## Why it exists
 
-Hardware tickers like the [Blockclock Mini](https://blockclockmini.com/), [Blockstream's clocks](https://getblockclock.com/), [1952.news](https://1952.news/), and [Blockwatch](https://blockwatch.live/) cost $100–$300 and are another gadget on the desk. This is the free alternative: repurpose a device you already own. If it runs a browser, it runs this.
+Hardware tickers like [Coinkite's Blockclock](https://getblockclock.com/) and [Blockclock Mini](https://blockclockmini.com/) cost $100–$400 and are another gadget on the desk. This is the free alternative: repurpose a device you already own. If it runs a browser, it runs this.
 
 | | Hardware ticker | btc-ticker |
 |---|---|---|
