@@ -1,23 +1,45 @@
 <!DOCTYPE html>
+<!-- Code developed by https://github.com/shibuyastarbucks/btc-ticker refactored to vanilla JS with multi-currency support by orangepane -->
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>bitcoin price</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>BTC ticker</title>
+
+  <!-- SEO / social -->
+  <meta name="description" content="A free Bitcoin price ticker for old phones, tablets, and spare screens. Live BTC price in AUD, USD, EUR, GBP, JPY, or NZD. No ads, no accounts, no telemetry.">
+  <meta name="theme-color" content="#061c30">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>₿</text></svg>">
+  <meta property="og:title" content="BTC ticker">
+  <meta property="og:description" content="Turn any old screen into a live BTC price ticker. 6 currencies, zero dependencies, no ads. Free alternative to hardware tickers.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://orangepane.github.io/btc-ticker/og-image.png">
+  <meta name="twitter:image" content="https://orangepane.github.io/btc-ticker/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" type="text/css" href="style.css">
 </head>
 <body>
 
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/vue@2.6.11/dist/vue.min.js"></script>
-<script src="NoSleep.min.js"></script> <!-- used https://github.com/richtr/NoSleep.js to keep mobile device not to fall asleep -->
-<script src="script.js"></script>
+<div id="app">
+  <div id="currency-label"></div>
 
-<div id="container">
-  <p id="diffUp"></p>
-  <p id="animatedPrice"></p>
-  <p id="diffDown"></p>
-  <input type="hidden" id="lastPrice" />
+  <div id="settings-icon">
+    ⚙️
+    <div id="currency-selector"></div> <!-- options populated by script.js -->
+  </div>
+
+  <div id="container">
+    <p id="loading">Loading...</p>
+    <div id="price-wrap" class="hidden">
+      <p id="diffUp"></p>
+      <p id="animatedPrice"></p>
+      <p id="diffDown"></p>
+    </div>
+    <div id="reconnecting" class="hidden">Reconnecting...</div>
+  </div>
 </div>
+
+<script src="script.js"></script>
 
 </body>
 </html>

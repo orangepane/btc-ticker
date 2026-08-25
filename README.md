@@ -1,30 +1,41 @@
-# Bitcoin price ticker for an old Android phone
+# btc-ticker
 
-This is a cheap alternative to the *LaMetric Time* as a price ticker. 
-For the ones that don't want to spend $200, and repurpose an old Android device and do it for free.
+A Bitcoin price ticker for old phones, tablets, and spare monitors. One job: display the live BTC price in 1 of 6 currencies, in large thin type, full-screen. No ads, no accounts, no clutter, no telemetry.
 
-It reads Binance bitcoin USD trade at real-time and updates screen every 3 seconds.
+## Why it exists
 
-<img src="https://github.com/shibuyastarbucks/btc-ticker/blob/master/screenshot.png?raw=true" alt="screenshot" width="800"/>
+Hardware tickers like the [Blockclock Mini](https://blockclockmini.com/), [Blockstream's clocks](https://getblockclock.com/), [1952.news](https://1952.news/), and [Blockwatch](https://blockwatch.live/) cost $100–$300 and are another gadget on the desk. This is the free alternative: repurpose a device you already own. If it runs a browser, it runs this.
 
-It is best viewed in landscape mode. Tested on Moto G, it's the oldest that I did not throw away.
+| | Hardware ticker | btc-ticker |
+|---|---|---|
+| Cost | $100–$400 | $0 |
+| Hardware | A new device | Anything with a browser |
+| Ads / tracking | Varies | None |
+| Currencies | Varies | AUD, USD, EUR, GBP, JPY, NZD |
+
+## How it works
+
+One static page: plain HTML, CSS, and vanilla JS. No libraries, no build step. It streams trades from the Binance spot WebSocket, converts through exchangerate-api.com (cached locally for 12 hours), and refreshes the display every 3 seconds so the price breathes instead of flickering. The browser's native Wake Lock API keeps the screen awake.
+
+<img src="og-image.png" alt="btc-ticker" width="800"/>
 
 ## Requirements
-1. Internet connection 
-2. An Android phone with power adapter, also runs Chrome
-3. Install [Fullscreen Immersive by duna](https://play.google.com/store/apps/details?id=immersive.duna.com.immersivemode&hl=en) on the Play Store. It is to hide navigation bars on the device. You don't have to buy the app, the basic functions is enough to have it working nicely.
-4. Paper clip to make a phone stand, using [DIY Phone Stand](https://www.instructables.com/id/Paper-Clip-Mobile-Phone-Stand-2min-0-Project/) guide.
-5. Optional app [Keep Screen On](https://play.google.com/store/apps/details?id=eu.aboutall.android.tools.kepscreenon&hl=en) on the Play Store. It ensures the screen won't dim and sleep. In case the built-in keep screen awake behavior is overridden by the phone.
 
-## Usages
-Browse to https://shibuyastarbucks.github.io/btc-ticker/
-After few seconds the price will start appearing and updates.
+- Any device with a modern browser
+- An internet connection
 
-Be sure to touch the screen at least once after initial load and every manual refresh of the page, as it is using [NoSleep.js](https://github.com/richtr/NoSleep.js/) to keep screen on all the time. 
+## Usage
 
-To convert the value into your own liking, e.g.: to Euro and/or to your hodl profile. Append the URL with hashtag '#' followed by a number. Do a page refresh afterwards.
+Open `index.html`. No server needed.
 
-`#0.92` for Euro value; `#1.932` for Euro value with 2.1btc as 0.92 * 2.1 = 1.932.
+Tap the screen once after loading; browsers require one interaction before the wake lock can engage.
 
-### Donations are welcome
-*33a8kGMAJgKeKFUGa2dVH2NTtwgAgH26on*
+**Change currency:** tap the gear icon (⚙️) in the top right.
+
+**Hodl multiplier:** append `#<number>` to the URL to show what your stack is worth rather than the per-coin price. `#2.1` tracks 2.1 BTC live, in whichever currency you pick. Decimals are dropped while the multiplier is active.
+
+For a dedicated-device feel: add the page to your home screen (Android/iOS) or press F11 (desktop).
+
+## Sister project
+
+Prefer Monero? [MoneroWatch](https://orangepane.github.io/monerowatch/) is this idea taken further: a live Monero network display with block height, hashrate, and XMR price. Same rules: no backend, no trackers, nothing but the numbers.

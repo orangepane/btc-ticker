@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<!-- Evergreen og:image source. Render with:
+     chrome --headless --screenshot=og-image.png --window-size=1200,630 \
+            --hide-scrollbars --virtual-time-budget=10000 \
+            file://$PWD/og-card.html
+     Uses the real style.css so the card always matches the app. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" type="text/css" href="style.css">
+  <style>
+    html, body { width: 1200px; height: 630px; }
+  </style>
+</head>
+<body>
+
+<div id="app">
+  <div id="currency-label">GBP</div>
+
+  <div id="settings-icon">&#9881;&#65038;</div>
+
+  <div id="container">
+    <div id="price-wrap">
+      <p id="diffUp">+0.01</p>
+      <p id="animatedPrice">57852.77</p>
+      <p id="diffDown"></p>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
