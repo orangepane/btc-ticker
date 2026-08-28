@@ -36,6 +36,7 @@ Tap the screen once after loading; browsers require one interaction before the w
 
 For a dedicated-device feel: add the page to your home screen (Android/iOS) or press F11 (desktop).
 
-## Sister project
+## Sister projects
 
-Prefer Monero? [MoneroWatch](https://orangepane.github.io/monerowatch/) is this idea taken further: a live Monero network display with block height, hashrate, and XMR price. Same rules: no backend, no trackers, nothing but the numbers.
+- [BitcoinWatch](https://orangepane.github.io/bitcoinwatch/): this idea taken further for bitcoin: a live network display with block height, price, sats per dollar, mempool, and halving countdown. Same rules: no backend, no trackers, nothing but the numbers.
+- [MoneroWatch](https://orangepane.github.io/monerowatch/): this idea taken further: a live Monero network display with block height, hashrate, and XMR price. Same rules: no backend, no trackers, nothing but the numbers.
